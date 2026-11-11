@@ -18,64 +18,90 @@
         box-shadow: 0 4px 14px rgba(254, 66, 77, 0.45);
     }
 
-    .search-btn{
+    .search-btn {
         background-color: #fe424d;
         color: #fff;
         display: flex;
         align-items: center;
-        gap: 0.5rem;
+        gap: 0.4rem;
         border-radius: 25px;
-        padding: 0 1rem 0 1rem;
+        padding: 0.4rem 1rem;
+        white-space: nowrap;
+        flex-shrink: 0;
     }
 
-    .btn-search:hover{
-        background-color: #fe424d;
+    .search-btn:hover {
+        background-color: #e0313b;
         color: #fff;
     }
 
-    .search-inp{
+    .search-inp {
         border-radius: 25px;
-        padding: 0.5rem 3rem 0.5rem 3rem;
+        padding: 0.4rem 1rem;
+        min-width: 0;
+    }
+
+    .search-form {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        width: 100%;
+        max-width: 320px;
+    }
+
+    @media (max-width: 991px) {
+        .search-form {
+            max-width: 100%;
+            margin: 0.5rem 0;
+        }
+        .search-inp {
+            flex: 1;
+        }
     }
 </style>
 
-<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+<nav class="navbar navbar-expand-lg bg-body-light border-bottom sticky-top">
     <div class="container-fluid">
         <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
+
         <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav">
+            <!-- Left: Explore -->
+            <ul class="navbar-nav me-3">
                 <li class="nav-item">
                     <a class="nav-link" href="/listings">Explore</a>
                 </li>
             </ul>
 
-            <div class="navbar-nav ms-auto">
-                <form class="d-flex" role="search">
-                    <input class="form-control me-2 search-inp" type="search" placeholder="Search destinations" />
-                    <button class="btn search-btn" type="submit"> <i class="fa-solid fa-magnifying-glass"></i> Search </button>
-                </form>
-            </div>
+            <!-- Center: Search -->
+            <form class="search-form mx-auto" role="search">
+                <input class="form-control search-inp" type="search" placeholder="Search destinations" />
+                <button class="btn search-btn" type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search
+                </button>
+            </form>
 
-            <ul class="navbar-nav ms-auto">
+            <!-- Right: Nav links -->
+            <ul class="navbar-nav ms-3 align-items-lg-center">
                 <li class="nav-item">
                     <a class="nav-link airbnb-home-btn" href="/listings/new">🏠 Airbnb your home</a>
                 </li>
                 <% if (!locals.currUser) { %>
                     <li class="nav-item">
-                        <a class="nav-link " href="/signup"><b>Sign up</b></a>
+                        <a class="nav-link" href="/signup"><b>Sign up</b></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/login"> <b>Log in</b> </a>
+                        <a class="nav-link" href="/login"><b>Log in</b></a>
                     </li>
-                    <% } %>
-                        <% if(locals.currUser){ %>
-                            <li class="nav-item">
-                                <a class="nav-link" href="/logout"> <b>Log out</b> </a>
-                            </li>
-                            <% } %>
+                <% } %>
+                <% if (locals.currUser) { %>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/logout"><b>Log out</b></a>
+                    </li>
+                <% } %>
             </ul>
         </div>
     </div>

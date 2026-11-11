@@ -7,107 +7,168 @@ body{
 .container{
    flex: 1;
 }
- .navbar{
-    height: 5rem;
-    background-color: white;
- }
 
- .fa-compass{
-    color: #fe424d;
-    font-size: 2rem;
- }
-
- .nav-link{
-    color: #222222 !important;
- }
-
- /* footer */
- .f-info-links a{
-   text-decoration: none;
-   color: #222222;
- }
-
- .f-info-links :hover{
-   text-decoration: underline;
- }
-
- .f-info-links, .f-info-socials, .f-info-brand{
-   width: 100%;
-   display: flex;
-   align-items: center;
-   justify-content: center;
- }
-
- .f-info-socials i {
-   font-size: 1.2rem;
-   margin-right: 1rem;
- }
-
- .f-info{
-   text-align: center;
-   display: flex;
-   height: 8rem;
-   background-color: #ebebeb;
-   flex-wrap: wrap;
-   justify-content: center;
-   align-items:space-evenly;
- }
-
- /* Cards */
- .listing-card{
-   border: none !important;
-   margin-bottom: 2rem;
- }
-
- .card-img-top{
-   border-radius: 1rem !important;
-   width: 100% !important;
-   object-fit: cover !important;
- }
-
- .card-body{
-   padding: 0 !important;
- }
-
- .card-text p{
-   font-weight: 400;
- }
-
- .listing-link{
-   text-decoration: none;
- }
-
- .card-img-overlay{
-   opacity: 0;
- }
-
- .card-img-overlay:hover{
-   opacity: 0.2;
+.navbar{
    background-color: white;
- }
+   min-height: 5rem;
+}
 
- /* New */
- .add-btn{
-   background-color: #fe424d !important;
-   border: none !important;
- }
+.fa-compass{
+   color: #fe424d;
+   font-size: 2rem;
+}
 
- /* Show */
- .show-img{
-  height: 30vh;
- }
+.nav-link{
+   color: #222222 !important;
+}
 
- .btns{
+/* footer */
+.f-info-links a{
+  text-decoration: none;
+  color: #222222;
+}
+
+.f-info-links :hover{
+  text-decoration: underline;
+}
+
+.f-info-links, .f-info-socials, .f-info-brand{
+  width: 100%;
   display: flex;
- }
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
 
- .show-card{
-  padding-left: 0;
-  padding-right: 0;
- }
+.f-info-socials i {
+  font-size: 1.2rem;
+  margin-right: 1rem;
+}
 
- /* MAP */
- #map{
-  height: 300px;
-  width: 80vh;
- }
+.f-info{
+  text-align: center;
+  display: flex;
+  min-height: 8rem;
+  background-color: #ebebeb;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+/* Cards */
+.listing-card{
+  border: none !important;
+  margin-bottom: 2rem;
+}
+
+.card-img-top{
+  border-radius: 1rem !important;
+  width: 100% !important;
+  object-fit: cover !important;
+}
+
+.card-body{
+  padding: 0 !important;
+}
+
+.card-text p{
+  font-weight: 400;
+}
+
+.listing-link{
+  text-decoration: none;
+}
+
+.card-img-overlay{
+  opacity: 0;
+}
+
+.card-img-overlay:hover{
+  opacity: 0.2;
+  background-color: white;
+}
+
+/* New / Edit */
+.add-btn{
+  background-color: #fe424d !important;
+  border: none !important;
+}
+
+/* Show */
+.show-img{
+ height: 30vh;
+ object-fit: cover;
+ width: 100%;
+}
+
+.btns{
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.5rem;
+}
+
+.show-card{
+ padding-left: 0;
+ padding-right: 0;
+}
+
+/* MAP */
+#map{
+ height: 300px;
+ width: 100%;
+}
+
+/* Edit page original image */
+.edit-original-img {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Mobile responsiveness ─────────────────────────── */
+@media (max-width: 767px) {
+
+  /* Navbar: stack search below brand on small screens */
+  .search-inp {
+    width: 100%;
+  }
+
+  /* Filters row: horizontal scroll on mobile */
+  #filters {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  #filters::-webkit-scrollbar { display: none; }
+
+  .tax-toggle {
+    min-width: 200px;
+  }
+
+  /* Show page: full width on mobile */
+  .show-img {
+    height: 40vw;
+    min-height: 180px;
+  }
+
+  /* Review cards full width on mobile */
+  .review-card {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+
+  /* Map full width */
+  #map {
+    height: 250px;
+  }
+
+  /* Footer stack nicely */
+  .f-info {
+    height: auto;
+    gap: 0.5rem;
+  }
+}
