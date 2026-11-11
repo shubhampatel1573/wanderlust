@@ -32,7 +32,11 @@ main().then(() => {
     });
 
 async function main() {
-    await mongoose.connect(dbUrl);
+    await mongoose.connect(dbUrl, {
+        tls: true,
+        tlsAllowInvalidCertificates: true,
+        serverSelectionTimeoutMS: 5000,
+    });
 }
 
 app.set("view engine", "ejs");

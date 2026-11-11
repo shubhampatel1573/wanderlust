@@ -1,4 +1,23 @@
 <style>
+    .airbnb-home-btn {
+        background-color: #fe424d;
+        color: #fff !important;
+        border-radius: 25px;
+        padding: 0.4rem 1.1rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+        box-shadow: 0 2px 8px rgba(254, 66, 77, 0.35);
+        white-space: nowrap;
+    }
+
+    .airbnb-home-btn:hover {
+        background-color: #e0313b !important;
+        color: #fff !important;
+        transform: scale(1.04);
+        box-shadow: 0 4px 14px rgba(254, 66, 77, 0.45);
+    }
+
     .search-btn{
         background-color: #fe424d;
         color: #fff;
@@ -42,9 +61,9 @@
 
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item">
-                    <a class="nav-link" href="/listings/new">Airbnb your home</a>
+                    <a class="nav-link airbnb-home-btn" href="/listings/new">🏠 Airbnb your home</a>
                 </li>
-                <% if (!currUser) { %>
+                <% if (!locals.currUser) { %>
                     <li class="nav-item">
                         <a class="nav-link " href="/signup"><b>Sign up</b></a>
                     </li>
@@ -52,7 +71,7 @@
                         <a class="nav-link" href="/login"> <b>Log in</b> </a>
                     </li>
                     <% } %>
-                        <% if(currUser){ %>
+                        <% if(locals.currUser){ %>
                             <li class="nav-item">
                                 <a class="nav-link" href="/logout"> <b>Log out</b> </a>
                             </li>
